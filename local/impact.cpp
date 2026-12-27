@@ -471,6 +471,7 @@ int main(int argc, char **argv) {
         test.run(pulse && argc == 7 ? &trace : nullptr);
         if (!pulse && argc == 7) test.save(argv[6]);
         test.output(pulse || pair, pair);
+        return 0;
     } catch (const std::exception &e) {
         std::cerr << e.what() << '\n';
         return 1;

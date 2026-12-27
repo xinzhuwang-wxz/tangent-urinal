@@ -58,8 +58,6 @@ def movies(folder):
         return tx(x,y,apply(str(t),media),*args,**kwargs)
     compose.tx=eng
     compose.liquids()
-    for kind in ('hero','overhead','portrait'):
-        (compose.dst/(kind+'.jpg')).unlink(missing_ok=True)
 
 def local():
     folder=ROOT/'local'

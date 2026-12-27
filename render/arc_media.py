@@ -38,13 +38,11 @@ def both(en):
         write(s,work/('turn%03d.png'%i))
     animate('turn',87,16)
 def exploded(en):
-    s=start(1440,1152,'#e3ece8')+pic('arc-explode.png',0,0,1440,1152)
-    s+=code(50,61,'TANGENT   /   ARC',24)
-    s+=tx(50,126,'Assembly' if en else '装配分解',46,ink,700)
-    items=[(675,110,986,86,'D    Rinse bar','D    布水组件'),(535,593,58,382,'A    Inner shell','A    接液内胆'),(993,573,1127,473,'B    Supports','B    承托组件'),(531,885,68,963,'C    Trap','C    排水与密封')]
+    compose.dst=root/"figures"/("en" if en else "")
+    s=start(1440,1152,'#0a1924')+pic('arc-explode.png',0,0,1440,1152)
+    items=[(675,110,986,86,'D    Rinse bar','D    布水组件'),(535,593,58,382,'A    Inner shell','A    接液内胆'),(1008,586,1145,473,'B    Supports','B    承托组件'),(531,910,68,963,'C    Trap','C    排水与密封')]
     for a,b,x,y,us,cn in items:
-        s+=ln(a,b,x if x>760 else x+210,y+8,sea,2)+dot(a,b,6,sea)+tx(x,y,us if en else cn,28,ink,650)
-    s+=code(952,1097,'48 PARTS   /   NOT TO SCALE',20)
+        s+=ln(a,b,x if x>760 else x+230,y+8,'#5de3c5',2)+dot(a,b,6,'#45bda7')+tx(x,y,us if en else cn,28,white,550)
     write(s,compose.dst/'arc-exploded.png')
 if __name__=='__main__':
     for n in ['arc-hero','arc-overhead','arc-portrait']:

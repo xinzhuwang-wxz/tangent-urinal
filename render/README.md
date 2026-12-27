@@ -58,3 +58,18 @@ sh render/turntable.sh "$w"
 ```
 
 The native Arc.blend and Arc.glb are exported into the scratch directory. Copy them to models after inspecting the output. Use a font that supports Chinese text. The English APIC plate reads the saved occupation grids. Blender's surface mesher and renderer can vary with build, GPU and floating-point order. The small sample count on moving scenes, smoothing, enlarged tracers and frozen contact markers are presentation choices.
+
+## Contact map and film
+
+The body plate is computed separately from the 180 narrow-stance blocks of the fast scenario, in the same model and with the same samples as the confirmation panel. Each posture sum is checked against the archive. We translate and scale each first-contact point to the reference height before 5 mm binning. The color range clips at 4 × 10⁻⁶ per cell, and unoccupied cells show the shaded reference body. This is a projection of weights. It cannot predict garment wetting area.
+
+```sh
+python3 src/contact_map.py
+for job in 'front 720 20' 'orbit 1216 12'; do
+  set -- $job
+  blender -b --factory-startup -t 4 --python-exit-code 1 -P render/studio.py -- "$w" "$@"
+done
+make fields
+python3 src/figures.py "$w"
+python3 render/film.py "$w"
+```

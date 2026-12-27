@@ -35,7 +35,7 @@ make test
 - **study** runs the locked 360-pose study, checks all six primary criteria, evaluates the 80-pose stress set and writes the 21 matched replays. The script exits with code 2 if a reduction is below 30% or if a paired upper interval reaches zero.
 - **probes** covers the additional drag, mesh, sensitivity, repeated-impact, dribble and exterior runoff cases. Use the current confirm_pose.csv, which is checked into this repository.
 - **geometry** writes the STL-derived dimensions, component interfaces, body clearance, static load and rinse-flow checks for Arc.
-- **assets** exports both offline HTML files, regenerated plots, the STL, OBJ, DXF and print layouts. Print build/drawings.html and build/drawings.en.html to PDF in a browser, A3 landscape, zero margins, 100% scale, backgrounds on.
+- **assets** requires librsvg for the PNG and PDF export of scientific figures. It compiles the local particle snapshot writer and exports both offline HTML files, regenerated plots, the STL, OBJ, DXF and print layouts. See [Figure data](../figures/README.md) for the plotted quantities. Print build/drawings.html and build/drawings.en.html to PDF in a browser, A3 landscape, zero margins, 100% scale, backgrounds on.
 - **local-full** runs APIC and the mixed transfer comparison. **material-full** recalculates the small-degree-of-freedom material study. The separate [Blender and media instructions](../render/README.md) cover 3D FLIP, GLB, .blend, Cycles views and animations.
 - On a different CPU or compiler, small differences near grazing contacts and local particle crossing thresholds are expected. Check numerical tolerances and grouped results.
 

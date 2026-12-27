@@ -326,3 +326,36 @@ if mode=='assembly':
         cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler()
         cam.data.ortho_scale=1.98+.695*u
         render('assembly%03d'%i)
+
+if mode=='front':
+    # Reference silhouette for registered contacts. Orthographic range x = ±300 mm.
+    s.render.resolution_y=round(width*1760/600)
+    s.render.film_transparent=True
+    s.render.image_settings.color_mode='RGBA'
+    metal=material('Graphite cloth',(.145,.199,.215),.60)
+    trim=material('Dove',(.41,.48,.47),.44)
+    v,f,t=person(Pose(y=0),24)
+    ob=meshob('Target',v,f,metal,True)
+    ob.data.materials.append(trim)
+    ob.data.polygons.foreach_set('material_index',np.isin(t,[14,15]).astype('i4'))
+    light('Key',(-.65,1.54,2.34),(0,0,.87),76,1.8,1.3)
+    light('Softbox',(.9,.34,1.33),(0,0,.5),26,.25,1.45)
+    light('Outline',(-.66,-.97,.89),(0,0,.87),70,.25,.99)
+    camera((0,2.7,.88),(0,0,.88),ortho=1.76)
+    render('front')
+if mode=='orbit':
+    # The fixture remains fixed. Move the camera through the room, then toward the rim.
+    studio()
+    add_product(False,2)
+    s.render.resolution_y=round(width*.625)
+    s.render.use_persistent_data=True
+    cam=camera((.63,-1.22,1.29),(0,.1,.66),54)
+    for i in range(89):
+        u=i/88;v=u*u*(3-2*u)
+        az=math.radians(-30+63*v)
+        elev=math.radians(21+12*v)
+        rad=3.36-.66*v
+        center=Vector((0,.137,.638+.028*v))
+        cam.location=center+rad*Vector((math.sin(az)*math.cos(elev),-math.cos(az)*math.cos(elev),math.sin(elev)))
+        cam.rotation_euler=(center-cam.location).to_track_quat('-Z','Y').to_euler()
+        render('orbit%03d'%i)

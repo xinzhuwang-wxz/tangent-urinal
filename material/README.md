@@ -4,7 +4,9 @@
 
 [English figure](material-en.svg) · [方程与假设](METHOD.md) · [全部工况](cases.csv) · [选定轨迹](trajectories.csv)
 
-![两套形状约束下的铺展与回缩对照](material-zh.svg)
+![接触直径与质心速度](material-zh.svg)
+
+**图 M1**　圆斑模型，ρ = 1,015 kg/m³，μ = 0.842 mPa·s，σ = 59 mN/m。颜色为入射角。(a) 平衡接触角 60° 时，面积等效接触直径 d 相对初始滴径 D 的变化，圆点为终止时刻。(b–c) 三档平衡接触角下的最大直径比和质心离壁峰速。连线只连接离散工况。
 
 ## 验收口径
 

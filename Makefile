@@ -34,6 +34,7 @@ test: build/trace build/trace_strict build/paths build/geometry_audit check
 	$(PYTHON) src/arc_clearance.py
 	$(PYTHON) tests/trajectories.py
 	$(PYTHON) tests/check_diagnostics.py
+	$(PYTHON) tests/check_plots.py
 
 local-smoke:
 	$(PYTHON) local/run.py --smoke
@@ -65,8 +66,17 @@ geometry: build/trace build/geometry_audit
 	$(PYTHON) src/arc_rear_check.py --out data/arc
 	$(PYTHON) src/arc_clearance.py --out data/arc
 
-assets: build/trace
+assets: build/trace fields
 	$(PYTHON) src/export.py
 	$(PYTHON) src/figures.py
 	$(PYTHON) src/drawings.py
 	$(PYTHON) src/language.py
+
+.PHONY: fields
+build/snapshot: local/snapshot.cpp local/impact.cpp
+	mkdir -p build
+	$(CXX) $(CXXFLAGS) $< -o $@
+fields: build/snapshot
+	mkdir -p build/fields
+	build/snapshot 60 build/fields/60.bin
+	build/snapshot 30 build/fields/30.bin

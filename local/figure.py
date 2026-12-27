@@ -5,17 +5,17 @@ import re
 
 
 def render(rows, tmp):
-    ink, muted, rule = "#122E45", "#486278", "#D5E2E9"
-    colors = {"1": "#008D92", "2": "#3452AB", "3": "#743D96"}
-    gate, energy = "#A95116", "#AC4C18"
+    ink, muted, rule = "#eff6fa", "#b4c9d4", "#294558"
+    colors = {"1": "#55dfc3", "2": "#5eb9ff", "3": "#c59eec"}
+    gate, energy = "#fac861", "#ff816e"
     n, scale, left = 80, 0.675, 129
     right = left + 16*n*scale
     center = (left + right) / 2
     paths = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 882" width="1440" height="882" role="img" aria-labelledby="t d">',
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 46 1440 774" width="1440" height="774" role="img" aria-labelledby="t d">',
         '<title id="t">液滴撞击液膜后的二维粒子分布与向上穿线指标</title>',
         '<desc id="d">相同速率、相同观察时间下，20 和 30 度的向上穿线动能低于 60 和 90 度。统计包含相连的液体。</desc>',
-        '<rect width="1440" height="882" fill="white"/>',
+        '<rect width="1440" height="882" fill="#081621"/>',
         '<g font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">',
     ]
     add = paths.append
@@ -29,7 +29,7 @@ def render(rows, tmp):
         add(f'<path d="M{x:g} {y:g} L{x2:g} {y2:g}" fill="none" '
             f'stroke="{color}" stroke-width="{width}"{extra}/>')
 
-    text(30, 46, "浅角入射时，向上穿过观测线的动能较低", 31, ink, 650)
+
     text(32, 82, "二维惯性算例   ·   初始膜厚 0.20D   ·   每个直径 80 格   ·   tU/D = 1.5", 18)
     for x, tag, label in [(790, "1", "原液膜"), (903, "2", "入射液滴"), (1038, "3", "两者同格")]:
         add(f'<rect x="{x}" y="67" width="16" height="16" fill="{colors[tag]}"/>')
@@ -61,7 +61,7 @@ def render(rows, tmp):
         for s in (-1, 1):
             line(x, y, x - 0.23*dx + s*0.12*dy, y - 0.23*dy - s*0.12*dx, ink, 2.6)
         line(38, y+6, 99, y+6, muted, 1.5)
-        add(f'<rect x="{left}" y="{top:g}" width="{right-left:g}" height="{floor-top:g}" fill="#F4F8FB"/>')
+        add(f'<rect x="{left}" y="{top:g}" width="{right-left:g}" height="{floor-top:g}" fill="#0e2332"/>')
         for tick in (-8, -4, 0, 4, 8):
             x = center + tick*n*scale
             line(x, top, x, floor, rule, 1, "3 5")
@@ -86,11 +86,9 @@ def render(rows, tmp):
             y = floor + dy
             text(1028, y-4, label, 17, color)
             text(1398, y-4, f"{v:.2f}%", 23, color, 600, "end")
-            line(1028, y+10, 1398, y+10, "#E7EEF2", 7)
+            line(1028, y+10, 1398, y+10, "#345365", 7)
             line(1028, y+10, 1028 + 370*v/40, y+10, color, 7)
     text(1035, 799, "条形刻度均为 0 至 40%", 16)
     text(center+62, 799, "x / D", 16, ink)
-    line(30, 819, 1410, 819)
-    text(31, 855, "每个粒子首次从下方向上穿线时计入，包含与主体相连的液体。条形显示累计量，左图只显示末时刻。", 18)
     add('</g></svg>')
     return "\n".join(paths) + "\n"
