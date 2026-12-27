@@ -1,0 +1,161 @@
+{
+  "plan": {
+    "name": "Arc",
+    "depth": 440,
+    "lip": 615,
+    "lean": 0.48,
+    "knee": 675,
+    "stop": 935,
+    "extension": 40,
+    "reach": 13,
+    "crown": 19,
+    "skew": 2.4,
+    "dip": 0.0
+  },
+  "refine": 2,
+  "ring_points": 32,
+  "poses": 54,
+  "body_parts": 15,
+  "joints_by_wide": {
+    "0": {
+      "required": 14,
+      "detected": 25,
+      "other_overlaps": [
+        [
+          "left_thigh",
+          "right_thigh"
+        ],
+        [
+          "left_thigh",
+          "torso"
+        ],
+        [
+          "left_thigh",
+          "left_hand"
+        ],
+        [
+          "right_thigh",
+          "torso"
+        ],
+        [
+          "right_thigh",
+          "right_hand"
+        ],
+        [
+          "pelvis",
+          "left_hand"
+        ],
+        [
+          "pelvis",
+          "left_sleeve"
+        ],
+        [
+          "pelvis",
+          "right_hand"
+        ],
+        [
+          "pelvis",
+          "right_sleeve"
+        ],
+        [
+          "torso",
+          "left_hand"
+        ],
+        [
+          "torso",
+          "right_hand"
+        ]
+      ]
+    },
+    "1": {
+      "required": 14,
+      "detected": 21,
+      "other_overlaps": [
+        [
+          "left_thigh",
+          "right_thigh"
+        ],
+        [
+          "left_thigh",
+          "torso"
+        ],
+        [
+          "right_thigh",
+          "torso"
+        ],
+        [
+          "right_thigh",
+          "right_hand"
+        ],
+        [
+          "pelvis",
+          "right_hand"
+        ],
+        [
+          "pelvis",
+          "right_sleeve"
+        ],
+        [
+          "torso",
+          "right_hand"
+        ]
+      ]
+    }
+  },
+  "min_clearance": {
+    "shoe": {
+      "mm": 218.047380551,
+      "pose": {
+        "z": 933,
+        "y": 20,
+        "x": -60,
+        "wide": 0
+      }
+    },
+    "shin": {
+      "mm": 23.520833333,
+      "pose": {
+        "z": 794,
+        "y": 20,
+        "x": -60,
+        "wide": 1
+      }
+    },
+    "trousers": {
+      "mm": 14.142048176,
+      "pose": {
+        "z": 794,
+        "y": 20,
+        "x": -60,
+        "wide": 1
+      }
+    },
+    "jacket": {
+      "mm": 120.666247137,
+      "pose": {
+        "z": 794,
+        "y": 20,
+        "x": -60,
+        "wide": 0
+      }
+    },
+    "hand": {
+      "mm": 25.231370521,
+      "pose": {
+        "z": 794,
+        "y": 20,
+        "x": 60,
+        "wide": 1
+      }
+    },
+    "head": {
+      "mm": 391.790405862,
+      "pose": {
+        "z": 794,
+        "y": 20,
+        "x": -60,
+        "wide": 0
+      }
+    }
+  }
+}

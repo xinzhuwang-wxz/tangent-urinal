@@ -1,0 +1,2 @@
+plan,lean,knee_mm,stop_mm,rear_y_mm,overhang_mm,split_y_margin_mm,slide_margin_mm,wall_min_mm,D1_gap_mm,shell_L,blocked_L,heavy_blocked_Nm,heavy_blocked_MPa,heavy_blocked_tip_mm,ballistic_wall_hits,sphere_wall_hits,fine_step_tag_changes
+Arc,0.48,675,935,275.2,124.8,31.2,10.2,9.915032095,20.751526254,11.775989,53.821537,108.989591,55.571651,0.999817,126,630,0

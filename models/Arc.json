@@ -1,0 +1,33 @@
+{
+  "name": "Arc",
+  "depth": 440,
+  "lip": 615,
+  "lean": 0.48,
+  "knee": 675,
+  "stop": 935,
+  "extension": 40,
+  "reach": 13,
+  "crown": 19,
+  "skew": 2.4,
+  "dip": 0.0,
+  "unit": "mm",
+  "top_z": 1100,
+  "drain_center": [
+    0,
+    26,
+    310
+  ],
+  "drain_diameter": 50,
+  "nominal_thickness": 11.0,
+  "fillet": 16.0,
+  "triangles": 230328,
+  "vertices": 115164,
+  "min_mm2": 0.014020019057362871,
+  "litres": 11.77598867455252,
+  "extent_mm": [
+    452.0,
+    475.0,
+    801.0
+  ],
+  "surface_m2": 2.18698076259052
+}

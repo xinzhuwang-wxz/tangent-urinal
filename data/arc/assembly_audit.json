@@ -1,0 +1,58 @@
+{
+  "plan": "Arc",
+  "liner_refine": 2,
+  "parts_including_liner": 48,
+  "part_pairs": 1128,
+  "mating_pairs": 58,
+  "elastic_crossings": 5,
+  "pad_z_delta": {
+    "B7L0": {
+      "min_mm": -0.0008795,
+      "max_mm": 0.0454875
+    },
+    "B7L1": {
+      "min_mm": -0.01262844,
+      "max_mm": 0.07685922
+    },
+    "B7R0": {
+      "min_mm": -0.00159591,
+      "max_mm": 0.05090176
+    },
+    "B7R1": {
+      "min_mm": -0.00412436,
+      "max_mm": 0.07809686
+    },
+    "C1": {
+      "min_mm": -0.01150412,
+      "max_mm": 0.00281834
+    }
+  },
+  "body_poses": 54,
+  "ring_points": 32,
+  "clearance_mm": {
+    "B": {
+      "shoe": 175.416384,
+      "shin": 89.19244,
+      "trousers": 153.389295,
+      "jacket": 447.69705,
+      "hand": 310.174926,
+      "head": 801.629135
+    },
+    "C": {
+      "shoe": 47.375708,
+      "shin": 101.573554,
+      "trousers": 165.966875,
+      "jacket": 474.533172,
+      "hand": 343.113136,
+      "head": 1032.83003
+    },
+    "D": {
+      "shoe": 1074.713365,
+      "shin": 664.122356,
+      "trousers": 327.20982,
+      "jacket": 262.649009,
+      "hand": 288.600996,
+      "head": 353.88016
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "plan": "Arc",
+  "water_level_mm": 614.0,
+  "flux_check": {
+    "1": {
+      "solid_L": 11.772362208170735,
+      "solid_y_mm": 206.58636921651734,
+      "water_L": 53.81717143443432,
+      "water_y_mm": 168.02252917593654
+    },
+    "2": {
+      "solid_L": 11.775988674552508,
+      "solid_y_mm": 206.58659693162195,
+      "water_L": 53.82153651654765,
+      "water_y_mm": 168.02194895615403
+    }
+  },
+  "max_absolute_load_table_errors": {
+    "shell_L": 2.1316282072803006e-14,
+    "cy_shell": 4.320099833421409e-11,
+    "dry_kg": 5.3290705182007514e-14,
+    "water_L": 0.0,
+    "cy_mm": 4.320099833421409e-11,
+    "front_N": 2.6368240924057318e-11,
+    "rear_N": 2.6645352591003757e-11,
+    "rail_moment_Nm": 5.9259264162392356e-12,
+    "nominal_MPa": 3.0233593406592263e-12,
+    "tip_mm": 9.71445146547012e-14
+  },
+  "crown": {
+    "datum_yz_mm": [
+      -58.5,
+      596
+    ],
+    "profile_axes_mm": [
+      5.5,
+      19
+    ],
+    "skew_mm": 2.4,
+    "apex_yz_mm": [
+      -60.9,
+      615
+    ],
+    "central_half_span_mm": 123.0,
+    "transition_mm": 48,
+    "apex_radius_mm": 1.5921052631578947,
+    "minimum_section_radius_mm": 1.4412187823103957,
+    "minimum_at_yz_mm": [
+      -61.2892352716778,
+      614.949165019821
+    ],
+    "minimum_at_parameter_deg": 94.1921714605918,
+    "inner_tangent_radius_mm": 35.0485436893204,
+    "outer_tangent_radius_mm": 515.7142857142856,
+    "taper_samples": 257,
+    "sampled_minimum_radius_mm": 1.4412187823103957,
+    "max_equation_residual": 1.8207657603852567e-14,
+    "depth_below_tip_mm": [
+      0.1,
+      0.2,
+      0.3,
+      0.5,
+      1.0
+    ],
+    "slice_width_mm": [
+      1.1270902403855287,
+      1.591842083510978,
+      1.9470198834610837,
+      2.5069156425338988,
+      3.521599359646336
+    ],
+    "slice_midpoints_y_mm": [
+      -60.87480332409972,
+      -60.849739612188365,
+      -60.824808864265925,
+      -60.77534626038781,
+      -60.654016620498616
+    ]
+  },
+  "rear_pad_delta_mm": {
+    "B5L": {
+      "min_mm": 0.0,
+      "max_mm": 0.0
+    },
+    "B5R": {
+      "min_mm": 0.0,
+      "max_mm": 0.0
+    }
+  },
+  "rear": {
+    "lean": 0.48,
+    "transition_mm": [
+      635,
+      715,
+      895,
+      975
+    ],
+    "angle_from_vertical_deg": 25.64100582430528,
+    "inclined_wall_nominal_mm": 9.91675363215101,
+    "upper_y_mm": 275.2,
+    "overhang_mm": 124.8,
+    "split_at_y200_margin_mm": 31.19999999999999,
+    "slide_by_135_margin_mm": 10.200000000000003,
+    "left_after_slide_mm": 14.0
+  },
+  "rinse": {
+    "upper_y_mm": 275.2,
+    "by_speed_m_s": {
+      "0.5": {
+        "wall": 21,
+        "floor": 0,
+        "other": 0,
+        "center_z_mm": 1014.1039605206174
+      },
+      "0.75": {
+        "wall": 21,
+        "floor": 0,
+        "other": 0,
+        "center_z_mm": 1044.668337749806
+      },
+      "1.0": {
+        "wall": 21,
+        "floor": 0,
+        "other": 0,
+        "center_z_mm": 1055.365869780022
+      },
+      "1.25": {
+        "wall": 21,
+        "floor": 0,
+        "other": 0,
+        "center_z_mm": 1060.3172988911504
+      },
+      "1.5": {
+        "wall": 21,
+        "floor": 0,
+        "other": 0,
+        "center_z_mm": 1063.006964087319
+      },
+      "2.0": {
+        "wall": 21,
+        "floor": 0,
+        "other": 0,
+        "center_z_mm": 1065.681347094873
+      }
+    }
+  }
+}

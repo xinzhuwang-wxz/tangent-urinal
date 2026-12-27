@@ -1,0 +1,16 @@
+panel,poses,forward_mm,min_mm,pose,region,contacts,contact_poses
+reference,54,0,14.142048,13,trousers,0,
+reference,54,10,4.16611,13,trousers,0,
+reference,54,15,0.0,13,trousers,3,13 15 17
+reference,54,20,0.0,13,trousers,3,13 15 17
+reference,54,30,0.0,12,trousers,9,12 13 14 15 16 17 31 33 35
+confirmation,360,0,16.190119,125,trousers,0,
+confirmation,360,10,6.209003,125,trousers,0,
+confirmation,360,15,1.218446,125,trousers,0,
+confirmation,360,20,0.0,125,trousers,3,125 316 355
+confirmation,360,30,0.0,3,trousers,12,3 73 113 125 143 158 185 266 303 316 329 355
+stress,80,0,35.829494,63,trousers,0,
+stress,80,10,25.83622,63,trousers,0,
+stress,80,15,20.839584,63,trousers,0,
+stress,80,20,15.842947,63,trousers,0,
+stress,80,30,5.849673,63,trousers,0,

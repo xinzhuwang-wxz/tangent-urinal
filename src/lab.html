@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tangent · 射流试验台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132e36;background:#eef2ef;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}button,select,input{font:inherit;color:inherit}button,select{background:#fff;cursor:pointer;border:1px solid #c5d3cf;border-radius:8px;padding:7px 12px}button:hover{background:#def3ed}button.on{background:#173f41;color:white;border-color:#173f41}header{height:78px;display:flex;justify-content:space-between;align-items:center;padding:0 3vw;background:#fcfcf8;border-bottom:1px solid #c9d7d4}h1{font-size:23px;line-height:1.2;letter-spacing:-.8px;margin:0}h1 i{font-size:17px;font-weight:500;margin-left:14px;letter-spacing:1px;font-style:normal}header small,.micro{font:600 11px ui-monospace,monospace;letter-spacing:1.5px}header small{color:#537075}main{display:grid;grid-template-columns:minmax(420px,1fr) minmax(350px,390px);min-height:calc(100vh - 78px)}.stage{position:sticky;top:0;height:calc(100vh - 78px);min-height:620px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 52% 55%,#f3f7f3 0%,#dfe8e6 65%,#d6e0df 100%)}.stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#8a9e9b .7px,transparent .8px);background-size:20px 20px;opacity:.36;z-index:-2}.stage:after{position:absolute;content:"";width:40%;height:9%;bottom:12%;left:29%;border-radius:50%;background:#1f4a50;filter:blur(25px);opacity:.16;z-index:-1}.stage.plan:after{display:none}canvas{width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+nav{position:absolute;left:22px;right:22px;top:20px;display:flex;flex-wrap:wrap;gap:6px;font-size:13px}nav button{font-weight:500;background:#ffffffa6;border-color:#9aafaa}#tools{position:absolute;right:20px;top:76px;display:grid;gap:6px;font-size:13px}#tools button{background:#ffffffc7;padding:6px 10px}#tools .on{color:white;background:#173f41}#hud{position:absolute;left:22px;bottom:20px;right:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:#476366}#hud b{font-family:ui-monospace,monospace;color:#153a3e}aside{background:#fcfcf8;border-left:1px solid #c4d3d1;padding:24px 25px}section{margin:0 0 18px}section+section{border-top:1px solid #d3dfdb;padding-top:17px}h2{font-size:16px;margin:0 0 11px;letter-spacing:.4px}select{width:100%;background-color:#f8f9f5;font-size:14px}label{display:flex;align-items:center;gap:9px;font-size:13px;margin-top:10px;white-space:nowrap}input[type=range]{accent-color:#057d73;min-width:30px;flex:1;width:120px}input[type=checkbox]{accent-color:#057d73}output{font-family:ui-monospace,monospace;font-size:12px;text-align:right;min-width:76px;font-variant-numeric:tabular-nums}#res{display:grid;grid-template-columns:1fr 1fr;gap:12px}#res div{font-size:12px;color:#557477}strong{display:block;font-size:26px;line-height:1.3;color:#163739;font-variant-numeric:tabular-nums;letter-spacing:-.6px}p{font-size:13px;color:#466367;margin:11px 0 0}#status{background:#e4f1ea;padding:11px 14px;border-radius:8px;font-size:13px;margin-top:15px}.keys{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;margin-top:12px}em{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}#none{position:absolute;top:40%;padding:20px;left:15%;right:15%;background:white;border-radius:8px}
+@media(max-width:820px){main{display:block}.stage{height:57svh;min-height:380px;position:relative}header{height:60px}header small{display:none}h1{font-size:21px}h1 i{font-size:14px}nav{top:10px;left:10px;right:10px;gap:3px}nav button{padding:5px;font-size:11px}#tools{right:9px;top:87px}#hud{left:10px;right:10px;bottom:8px}#hud span:last-child{display:none}aside{padding:20px}#res{grid-template-columns:repeat(4,1fr)}strong{font-size:18px}}
+[hidden]{display:none!important}#toggle{font-weight:600;background:#0b635e;color:white;border:none}#details ol{list-style:none;margin:18px 0;padding:0}#details li{padding:9px;border-bottom:1px solid #e1e7e6;font-size:14px}#details li span{float:right;font-family:monospace}#details li.past{background:#f9dfcc;color:#903513}#seek{width:100%}#details b{font-size:20px}#details small{font-size:13px;color:#42645c}#course{font-family:monospace;font-size:13px}#details label{margin-top:12px}#details label input{accent-color:#0b7669}
+@media(max-width:820px){#toggle{font-size:12px}h1 i{margin-left:7px}nav button{font-size:11px}#loc{font-size:10px}}
+</style>
+<header><h1>Tangent<i>射流试验台</i></h1><small>01 / TRAJECTORY LAB　·　MM / S</small><button id="toggle">人体与多次反溅 →</button></header>
+<main>
+<div class="stage">
+<canvas id="view" aria-label="可旋转的三维内胆与射流模拟"></canvas>
+<nav id="plans"><button data-p="Arc" class="on">Arc</button><button data-p="Box-E">Box-E</button><button data-p="Box">Box</button><button data-p="Flat">短池</button></nav>
+<div id="tools"><button id="iso">斜视</button><button id="top">俯视</button><button id="front">正视</button><button id="pause">暂停</button></div>
+<div id="hud"><span><b id="planname">Arc</b>　<span id="loc"></span></span><span>拖动旋转 · 滚轮缩放 · 双击复位</span></div>
+<div hidden id="none">此浏览器的 WebGL 未启用。可在支持 WebGL 的浏览器打开，或查看项目静态图和 STL。</div>
+</div>
+<aside id="settings">
+<section><h2>同一股射流，换一个内腔</h2>
+<select id="preset" aria-label="示例工况"><option>居中 · 高流量</option><option>居中 · 中流撞底</option><option>中流 · 向左 8°</option><option>向右 4° · 高流量</option><option>偏左站位 · 斜射</option><option>距池过远 · 尾滴漏接</option><option>自定义</option></select>
+</section>
+<section><div id="res"><div>撞击角<strong id="angle">—</strong></div><div>撞击速度<strong id="speed">—</strong></div><div>出口速度<strong id="init">—</strong></div><div>首次接触<strong id="region">—</strong></div></div>
+<div id="status"></div></section>
+<section><select id="model" aria-label="出口速度模型"><option>固定椭圆出口 · 7 × 2.5 mm</option><option>变截面出口 · 小样本经验式</option></select>
+<div id="sliders"></div></section>
+<section><label><input type="checkbox" id="drops" checked>显示 24 条假设飞滴路径</label><label><input type="checkbox" id="fast">高速飞滴假设</label>
+<div class="keys"><span><em style="background:#0086a3"></em>主流</span><span><em style="background:#157669"></em>池内再接触</span><span><em style="background:#d05426"></em>可能外逸</span></div>
+<p>拖动参数实时重算单个时刻。撞击角从切平面量起。动画慢放，路径数量固定，仅展示方向与遮挡，不预测外溅滴数。上方可切换至全身接触回放。共用基准面 y=0。Arc 和 Box-E 的最前缘均在 y=−64 mm。</p>
+</section></aside>
+<aside hidden id="details"><section><h2>追踪一条飞滴路径</h2>
+<select id="shell" style="margin-bottom:10px" aria-label="回放模型"><option>Arc</option><option>Box-E</option></select><select id="example" aria-label="人体接触回放"></select><p>列表标示对照组路径。保持入流和方向编号不变，切换 Arc 与 Box-E 比较。</p></section>
+<section><b id="endlabel"></b><p id="course"></p><ol id="sequence"></ol>
+<input id="seek" type="range" aria-label="回放进度" min="0" max="1000" value="0">
+<label><input type="checkbox" id="xray" checked>高亮显示被人体或池壁遮挡的轨迹</label></section>
+<section><small id="bodymeta"></small><p>蓝色是主流。橙色是首次撞击后的一条方向样本。遇到鞋、衣物、手或头部即停止。轨迹按原始碰撞时刻慢放，亮点大小已放大。</p><p>坐标单位 mm。手脚与衣服为参数化表面。回放只计算接液内胆、人体、地面与后墙。</p></section></aside></main>
+<script>
+const database=/*@DATA@*/;
+const $=id=>document.getElementById(id), canvas=$('view'),gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:true});
+const axes=[['q','瞬时流量',.5,38,.1,' mL/s'],['z','出口高度',650,1030,1,' mm'],['y','前后位置',-140,65,1,' mm'],['x','左右偏移',-120,120,1,' mm'],['a','左右偏角',-40,40,.5,'°'],['d','向下俯角',-15,90,.5,'°']];
+for(const [id,name,min,max,step,u] of axes){
+ $('sliders').insertAdjacentHTML('beforeend','<label for="'+id+'">'+name+'<input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'"><output id="o'+id+'"></output></label>');
+ $(id).oninput=()=>{$('preset').selectedIndex=6;update()}
+}
+let plan='Arc',geo,spin=-.42,el=.48,zoom=1,paused=false,clock=0,sim=[],mark=[],visible=true,refresh=true;
+let bodyMode=false,extra=[],eventPath=null,duration=0;
+const bodyName={10:'鞋面',11:'裤脚与小腿',12:'上部裤装',13:'上衣',14:'手部',15:'头颈',22:'安装件',5:'排水口',1:'内壁',2:'池底',3:'底部圆角',4:'唇边',6:'外壁',20:'地面',21:'后墙'};
+const presets=[[31.7,864,20,0,0,0,0],[11.7,864,20,0,0,0,0],[11.7,864,20,0,-8,0,0],[31.7,864,20,0,4,0,0],[22,881,-35,-66,-9,5,1],[1,864,-90,0,0,80,0]];
+function preset(){const p=presets[$('preset').selectedIndex];if(!p)return;axes.forEach(([id],i)=>$(id).value=p[i]);$('model').selectedIndex=p[6];update()}
+$('preset').onchange=preset;$('model').onchange=()=>{$('preset').selectedIndex=6;update()};$('drops').onchange=$('fast').onchange=()=>update();
+const PI=Math.PI,S=Math.sin,C=Math.cos,add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i]),mul=(a,s)=>a.map(v=>v*s),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],norm=a=>Math.sqrt(dot(a,a)),unit=a=>mul(a,1/norm(a)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],decode=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;
+const at=(o,v,t)=>[o[0]+t*v[0],o[1]+t*v[1],o[2]+t*v[2]-4905*t*t];
+function loadModel(id){
+ const m=database[id],pt=new Float32Array(decode(m.points)),f=new Uint16Array(decode(m.faces)),tags=new Uint8Array(decode(m.tags)),n=new Int8Array(decode(m.normals)),ao=new Uint8Array(decode(m.ao)),verts=[],data=new Float64Array(tags.length*12);
+ const get=i=>[pt[3*i],pt[3*i+1],pt[3*i+2]];
+ for(let i=0;i<pt.length/3;i++)verts.push(...get(i),n[3*i]/127,n[3*i+1]/127,n[3*i+2]/127,ao[i]/255);
+ for(let i=0;i<tags.length;i++){
+  const a=get(f[3*i]),e=sub(get(f[3*i+1]),a),b=sub(get(f[3*i+2]),a),h=cross(e,b),s=1/dot(h,h);
+  data.set([...a,...unit(h),...mul(cross(b,h),s),...mul(cross(h,e),s)],12*i);
+ }
+ geo={verts:new Float32Array(verts),f,data,tags};if(gl)sendModel();
+}
+function cast(o,v){
+ let best=2,tag=0,normal=[0,0,0],data=geo.data;
+ for(let i=0;i<data.length;i+=12){
+  const x=o[0]-data[i],y=o[1]-data[i+1],z=o[2]-data[i+2],a=data[i+3],b=data[i+4],c=data[i+5];
+  const A=-4905*c,B=a*v[0]+b*v[1]+c*v[2],D=a*x+b*y+c*z,disc=B*B-4*A*D;
+  if(disc<0)continue;
+  const q=-.5*(B+(B>=0?1:-1)*Math.sqrt(disc));
+  for(let k=0;k<2;k++){
+   const t=k===0?D/q:q/A;if(!(t>1e-8&&t<best))continue;
+   const dx=x+t*v[0],dy=y+t*v[1],dz=z+t*(v[2]-4905*t);
+   const l=dx*data[i+6]+dy*data[i+7]+dz*data[i+8];if(l< -1e-7||l>1.0000001)continue;
+   const r=dx*data[i+9]+dy*data[i+10]+dz*data[i+11];
+   if(r>=-1e-7&&l+r<1.0000001){best=t;tag=geo.tags[i/12];normal=[a,b,c]}
+  }
+ }
+ if(!tag){
+  const t=(v[2]+Math.sqrt(Math.max(0,v[2]*v[2]+19620*(o[2]-310))))/9810,pt=at(o,v,t);
+  if(Math.hypot(pt[0],pt[1]-((plan==='Box'||plan==='Arc'||plan==='Box-E')?26:66))<25){tag=5;best=t}
+  else best=(v[2]+Math.sqrt(v[2]*v[2]+19620*o[2]))/9810
+ }
+ return {tag,n:normal,t:best,p:at(o,v,best)}
+}
+function update(){
+ if(!geo||bodyMode)return;
+ const [q,z,y,x,a,d]=axes.map(([id,,,,,u])=>{let v=+$(id).value;$('o'+id).textContent=v+u;return v});
+ const U=$('model').selectedIndex?(q<=10?q/5.6:10/5.6*Math.pow(q/10,1/3)):4*q/(PI*7*2.5);
+ let A=a*PI/180,D=d*PI/180,o=[x,y,z],v=mul([S(A)*C(D),C(A)*C(D),-S(D)],U*1000),h=cast(o,v),w=add(v,[0,0,-9810*h.t]),hit=h.tag>=1&&h.tag<=4;
+ const ang=Math.asin(Math.min(1,Math.abs(dot(w,h.n))/norm(w)))*180/PI;
+ $('angle').textContent=hit?ang.toFixed(1)+'°':'—';$('init').textContent=U.toFixed(2)+' m/s';$('speed').textContent=hit?(norm(w)/1000).toFixed(2)+' m/s':'—';
+ $('region').textContent=['漏接','内壁','池底','底圆角','边缘','排水口','外壁'][h.tag];
+ $('loc').textContent=h.tag?'落点 '+h.p.map(n=>n.toFixed(0)).join(' / ')+' mm':'未触及内腔';
+ $('planname').textContent=plan;
+ sim=[{o,v,t:h.t,color:[.0,.46,.62]}];mark=[];let outside=0;
+
+ if(hit&&$('drops').checked){
+   const n=h.n,b=unit(cross(n,Math.abs(n[2])>.95?[1,0,0]:[0,0,1])),c=cross(n,b),vt=sub(w,mul(n,dot(n,w))),fast=$('fast').checked;
+   for(let i=0;i<24;i++){
+    const u=(i+.5)/24,ph=2*PI*(i+.5)*.61803398875,r=add(mul(n,u),mul(add(mul(b,C(ph)),mul(c,S(ph))),Math.sqrt(1-u*u)));
+    const launch=add(mul(vt,fast?0:.18),mul(r,norm(w)*(fast?.78:.5))),origin=add(h.p,mul(n,.01)),end=cast(origin,launch);
+    const extended=(plan==='Box'),arc=plan==='Arc'||plan==='Box-E',tf=((arc?-64:extended?-51:-11)-origin[1])/launch[1],p=at(origin,launch,tf);
+    const out=end.tag===0||end.tag===6||(launch[1]<0&&tf>0&&tf<end.t&&p[2]>=(arc?615:extended?555:450)&&Math.abs(p[0])<226);
+    if(out)outside++;
+    sim.push({o:origin,v:launch,t:end.t,color:out?[.91,.30,.105]:[.04,.51,.42]})
+   }
+ }
+ $('status').style.background=hit&&ang<=30?'#e1f0e9':'#f9ebd9';
+ $('status').textContent=(hit?(ang<=30?'浅角入射':'超过 30° 参考线')+' · '+(h.t*1000).toFixed(0)+' ms'+($('drops').checked?' · 假设路径外逸 '+outside+'/24':''):h.tag===5?'主流进入预留孔，未模拟孔下结构。':'主流未被内腔接住。试着靠近一些。');
+ refresh=true
+}
+let program,meshBuf,idxBuf,ptsBuf,attrs,uni;
+function setup(){
+ function shader(kind,source){const s=gl.createShader(kind);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+ const vs=shader(gl.VERTEX_SHADER,`attribute vec3 p,n;attribute float f;uniform vec3 right,up,eye,center;uniform vec2 scale;uniform float mode;varying vec3 N,P;varying float ao;
+ void main(){vec3 d=p-center;gl_Position=vec4(dot(d,right)*scale.x,dot(d,up)*scale.y,-dot(d,eye)/1800.,1.);N=n;P=p;ao=f;gl_PointSize=f;}`);
+ const fs=shader(gl.FRAGMENT_SHADER,`precision highp float;varying vec3 N,P;varying float ao;uniform vec3 eye;uniform float mode;
+ void main(){if(mode>0.5&&mode<1.5){if(distance(gl_PointCoord,vec2(.5))>.5)discard;gl_FragColor=vec4(N,1.);return;}
+ vec3 n=normalize(N);vec3 L=normalize(vec3(-.55,-.46,.90));float diffuse=.5+.5*dot(n,L);
+ vec3 r=reflect(-eye,n);
+ float spec=pow(max(0.,dot(n,normalize(L+eye))),45.)*.35;
+ float lightbox=.19*smoothstep(.78,.97,dot(r,normalize(vec3(.85,-.3,.5))))+.15*smoothstep(.93,.97,abs(r.x))+.055*smoothstep(.92,.99,abs(r.z));
+ float rim=pow(1.-clamp(abs(dot(n,eye)),0.,1.),3.);
+ vec3 base=mix(vec3(.43,.58,.62),vec3(.98,.994,.99),diffuse);
+ base*=.58+.46*ao; base+=vec3(.18,.17,.14)*max(0.,n.z);
+ base+=vec3(spec+lightbox+.05*rim);base*=.965+.035*clamp((P.z-300.)/400.,0.,1.);
+ if(mode>1.5){
+ vec3 cloth=ao<10.5?vec3(.18,.26,.29):(ao<12.5?vec3(.15,.23,.32):(ao<13.5?vec3(.12,.49,.46):vec3(.74,.72,.65)));
+ if(ao<9.5) cloth=vec3(.55,.63,.62);
+ if(ao<10.5 && P.z<20. && ao>9.5)cloth=vec3(.87,.89,.85);
+ base=cloth*(.56+.59*diffuse)+.065*rim+.08*spec;
+ }
+ gl_FragColor=vec4(base,1.);}`);
+ program=gl.createProgram();gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+ attrs=['p','n','f'].map(s=>gl.getAttribLocation(program,s));uni={};for(let name of ['right','up','eye','scale','mode','center'])uni[name]=gl.getUniformLocation(program,name);
+ meshBuf=gl.createBuffer();idxBuf=gl.createBuffer();ptsBuf=gl.createBuffer();gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0)
+}
+function sendModel(){gl.bindBuffer(gl.ARRAY_BUFFER,meshBuf);gl.bufferData(gl.ARRAY_BUFFER,geo.verts,gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,idxBuf);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,geo.f,gl.STATIC_DRAW)}
+function ptr(buf){gl.bindBuffer(gl.ARRAY_BUFFER,buf);attrs.forEach((a,i)=>{gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,i==2?1:3,gl.FLOAT,false,28,12*i)})}
+function humanBuf(name,p){
+ const m=database[name],pt=new Float32Array(decode(m.points)),f=new Uint16Array(decode(m.faces)),n=new Int8Array(decode(m.normals)),v=[];
+ const zone=new Uint8Array(pt.length/3);
+ if(p){let tags=new Uint8Array(decode(m.tags));for(let i=0;i<f.length;i++)zone[f[i]]=tags[Math.floor(i/3)]}
+ for(let i=0;i<pt.length/3;i++){
+   const q=p?p.z/864:1;
+   v.push(pt[3*i]*q+(p?p.x:0),pt[3*i+1]*q+(p?p.y:0),pt[3*i+2]*q,n[3*i]/127,n[3*i+1]/127,n[3*i+2]/127,zone[i]);
+ }
+ const buf=gl.createBuffer(),idx=gl.createBuffer();
+ gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,idx);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,f,gl.STATIC_DRAW);
+ return {buf,idx,count:f.length}
+}
+function rewind(){
+ eventPath=database[plan==='Arc'?'ArcCases':'Box-ECases'][+$('example').value];const p=eventPath.pose;
+ for(let g of extra){gl.deleteBuffer(g.buf);gl.deleteBuffer(g.idx)}
+ extra=[humanBuf('body'+p.wide,p),humanBuf('fix',null)];
+ sim=[];mark=[];clock=0;duration=0;
+ let o=eventPath.start.slice(0,3),seq='';
+ for(let r of eventPath.contacts){
+   const end=r.slice(2,5),t=r[1];
+   const v=add(mul(sub(end,o),1/t),[0,0,4905*t]);
+   sim.push({o,v,t,offset:duration,color:sim.length?[.97,.32,.08]:[0,.48,.65]});
+   duration+=t;o=end;seq+='<li><span>'+duration.toFixed(3)+' s</span>'+(sim.length<eventPath.contacts.length||r[0]<10||r[0]>15?'碰撞 '+sim.length+'　':'命中　')+bodyName[r[0]]+'</li>'
+ }
+ $('sequence').innerHTML=seq;
+ const dst=eventPath.contacts.at(-1)[0];eventPath.order=eventPath.contacts.length-1;
+ $('endlabel').textContent=dst<10||dst>15?'追踪窗内未触及人体':eventPath.order+' 次转向后抵达'+bodyName[eventPath.contacts.at(-1)[0]];
+ $('bodymeta').textContent='出口高 '+p.z+' mm　横向 '+p.x+' mm　前后 '+p.y+' mm · '+(p.wide?'宽站姿':'窄站姿')+' · '+(eventPath.fast?'高速扇形':'常规扇形');
+ $('loc').textContent='全身接触回放 / '+eventPath.contacts.map(r=>bodyName[r[0]]).join(' → ');
+ refresh=true
+}
+for(const [i,e] of database['Box-ECases'].entries()){
+ const option=document.createElement('option');option.value=i;
+ option.textContent=String(i+1).padStart(2,'0')+'　'+e.contacts.map(c=>bodyName[c[0]]).join(' → ');
+ $('example').appendChild(option)
+}
+$('shell').onchange=()=>{plan=$('shell').value;loadModel(plan);$('planname').textContent=plan;rewind()};
+$('example').value=8;$('example').onchange=rewind;
+$('toggle').onclick=()=>{
+ if(!gl)return;
+ bodyMode=!bodyMode;$('settings').hidden=bodyMode;$('details').hidden=!bodyMode;$('plans').hidden=bodyMode;
+ $('toggle').textContent=bodyMode?'← 返回射流试验台':'人体与多次反溅 →';
+ plan=$('shell').value;loadModel(plan);$('planname').textContent=plan;
+ for(let b of $('plans').children)b.classList.toggle('on',b.dataset.p===plan);
+ if(bodyMode){camera(1.14,.33);rewind()}else{camera(-.42,.48);update()}
+};
+$('seek').oninput=()=>{paused=true;$('pause').textContent='播放';clock=+$('seek').value/1000*duration*4;refresh=true};
+$('xray').onchange=()=>refresh=true;
+function draw(){
+ const ratio=Math.min(2,window.devicePixelRatio||1),width=Math.round(canvas.clientWidth*ratio),height=Math.round(canvas.clientHeight*ratio);
+ if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
+ const scale=zoom*(bodyMode?Math.min(width/1350,height/(el>1.54?1220:2410)):Math.min(width/740,height/(el>1.54?695:1110)));
+ gl.uniform3fv(uni.center,bodyMode?[0,5,843]:[0,156,695]);
+ const right=[C(spin),S(spin),0],up=[-S(spin)*S(el),C(spin)*S(el),C(el)],eye=cross(right,up);
+ gl.viewport(0,0,width,height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.uniform3fv(uni.right,right);gl.uniform3fv(uni.up,up);gl.uniform3fv(uni.eye,eye);gl.uniform2f(uni.scale,2*scale/width,2*scale/height);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,idxBuf);ptr(meshBuf);gl.uniform1f(uni.mode,0);gl.drawElements(gl.TRIANGLES,geo.f.length,gl.UNSIGNED_SHORT,0);
+ const pts=[];function point(p,color,size){pts.push(...p,...color,size*ratio)}
+ if(bodyMode){
+  for(let m of extra){ptr(m.buf);gl.uniform1f(uni.mode,2);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.idx);gl.drawElements(gl.TRIANGLES,m.count,gl.UNSIGNED_SHORT,0)}
+  for(let j=-6;j<=6;j++)for(let t=-30;t<=30;t++){
+   point([j*100,t*20,0],[.54,.63,.61],1.7);point([t*20,j*100,0],[.54,.63,.61],1.7)
+  }
+  const sec=Math.min(duration,(clock/4)%(duration+.38));
+  $('seek').value=Math.round(sec/duration*1000);$('course').textContent=sec.toFixed(3)+' / '+duration.toFixed(3)+' s';
+  for(let i=0;i<sim.length;i++){
+    const {o,v,t,color,offset}=sim[i];let frac=sec>=offset+t-1e-12?1:Math.max(0,(sec-offset)/t);
+    for(let j=0;j<=160;j++)if(j/160<frac||j%10===0)point(at(o,v,t*j/160),j/160<=frac?color:[.47,.57,.55],j/160<=frac?3.5:1.7);
+    if(frac===1)point(at(o,v,t),color,8);
+    if(sec>=offset-1.e-12&&sec<=offset+t+1.e-12)point(at(o,v,t*frac),[1,.65,.05],13);
+    $('sequence').children[i].classList.toggle('past',frac===1)
+  }
+  if($('xray').checked)gl.disable(gl.DEPTH_TEST)
+ }else{
+ for(let m of mark)point(m,[.0,.5,.48],3);
+ for(let i=0;i<sim.length;i++){
+  const {o,v,t,color}=sim[i];
+  if(i===0){
+   for(let j=0;j<=240;j++)point(at(o,v,t*j/240),color,3.8);
+   for(let j=0;j<9;j++)point(at(o,v,t*((clock*1.2+j/9)%1)),[.42,.96,1],2.7);
+   point(o,[.02,.24,.32],10);point(at(o,v,t),[.97,.46,.16],11)
+  }else{
+   const l=(clock*.95+i*.318)%1;
+   for(let j=0;j<=18;j++)point(at(o,v,t*j/18),color,1.5);
+   point(at(o,v,t*l),color,4)
+  }
+ }
+ }
+ ptr(ptsBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(pts),gl.DYNAMIC_DRAW);gl.uniform1f(uni.mode,1);gl.drawArrays(gl.POINTS,0,pts.length/7);gl.enable(gl.DEPTH_TEST)
+}
+function camera(a,b){spin=a;el=b;zoom=1;canvas.parentElement.classList.toggle('plan',el>1.54);refresh=true}
+$('iso').onclick=canvas.ondblclick=()=>bodyMode?camera(1.14,.33):camera(-.42,.48);$('top').onclick=()=>camera(0,PI/2);$('front').onclick=()=>camera(0,.04);
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'播放':'暂停'};
+let last;canvas.onpointerdown=e=>{last=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(!last)return;spin-=(e.clientX-last[0])*.009;el=Math.max(-1.45,Math.min(PI/2,el+(e.clientY-last[1])*.008));last=[e.clientX,e.clientY];refresh=true;canvas.parentElement.classList.toggle('plan',el>1.54)};
+canvas.onpointerup=canvas.onpointercancel=()=>last=null;
+canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.56,Math.min(3,zoom*Math.exp(-e.deltaY*.0015)));refresh=true};
+$('plans').onclick=e=>{if(e.target.dataset.p){plan=e.target.dataset.p;for(let b of $('plans').children)b.classList.toggle('on',b===e.target);if(['Arc','Box-E'].includes(plan))$('shell').value=plan;loadModel(plan);update()}};
+let stamp=0;
+function loop(t){if(!paused||refresh){if(!paused)clock+=Math.min(.06,(t-stamp)/1000);draw();refresh=false}stamp=t;requestAnimationFrame(loop)}
+window.onresize=()=>refresh=true;
+if(gl){setup();loadModel(plan);preset();requestAnimationFrame(loop)}else{$('none').hidden=false;loadModel(plan);preset()}
+</script></html>

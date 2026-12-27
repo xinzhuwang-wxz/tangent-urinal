@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="990" viewBox="0 0 1520 990" role="img">
+<title>Shallower impacts give smaller footprints, but recoil speed varies</title>
+<rect width="1520" height="990" fill="white"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="45" y="52" text-anchor="start" font-size="34" font-weight="700" fill="#102C46">Shallower impacts give smaller footprints, but recoil speed varies</text>
+<text x="46" y="88" text-anchor="start" font-size="21" font-weight="400" fill="#425D70">Dry vertical plane   /   4.4 mm drop   /   2.374 m/s   /   3D reduced-order cap model</text>
+<path d="M45,111 L1475,111" stroke="#D9E4EB" stroke-width="1" fill="none"/>
+<text x="45" y="148" text-anchor="start" font-size="21" font-weight="700" fill="#102C46">Circular footprint</text>
+<text x="258" y="148" text-anchor="start" font-size="19" font-weight="400" fill="#425D70">1015 kg/m³   ·   0.842 mPa·s   ·   59 mN/m</text>
+<text x="1082" y="148" text-anchor="end" font-size="18" font-weight="400" fill="#425D70">Incidence from wall</text>
+<rect x="1106" y="132" width="17" height="17" fill="#007E77"/>
+<text x="1132" y="148" text-anchor="start" font-size="19" font-weight="600" fill="#102C46">20°</text>
+<rect x="1201" y="132" width="17" height="17" fill="#3365AE"/>
+<text x="1227" y="148" text-anchor="start" font-size="19" font-weight="600" fill="#102C46">30°</text>
+<rect x="1296" y="132" width="17" height="17" fill="#D78A19"/>
+<text x="1322" y="148" text-anchor="start" font-size="19" font-weight="600" fill="#102C46">60°</text>
+<rect x="1391" y="132" width="17" height="17" fill="#AB4937"/>
+<text x="1417" y="148" text-anchor="start" font-size="19" font-weight="600" fill="#102C46">90°</text>
+<text x="46" y="203" text-anchor="start" font-size="25" font-weight="650" fill="#102C46">Peak contact diameter / initial diameter</text>
+<path d="M98,538 L734,538" stroke="#102C46" stroke-width="1.5" fill="none"/>
+<text x="86" y="544" text-anchor="end" font-size="17" font-weight="400" fill="#425D70">0</text>
+<path d="M98,465.857 L734,465.857" stroke="#D9E4EB" stroke-width="1" fill="none"/>
+<text x="86" y="471.857" text-anchor="end" font-size="17" font-weight="400" fill="#425D70">2</text>
+<path d="M98,393.714 L734,393.714" stroke="#D9E4EB" stroke-width="1" fill="none"/>
+<text x="86" y="399.714" text-anchor="end" font-size="17" font-weight="400" fill="#425D70">4</text>
+<path d="M98,321.571 L734,321.571" stroke="#D9E4EB" stroke-width="1" fill="none"/>
+<text x="86" y="327.571" text-anchor="end" font-size="17" font-weight="400" fill="#425D70">6</text>
+<path d="M98,249.429 L734,249.429" stroke="#D9E4EB" stroke-width="1" fill="none"/>
+<text x="86" y="255.429" text-anchor="end" font-size="17" font-weight="400" fill="#425D70">8</text>
+<text x="204" y="572" text-anchor="middle" font-size="18" font-weight="500" fill="#425D70">Contact angle 36°</text>
+<rect x="117.5" y="334.906" width="32" height="203.094" fill="#007E77"/>
+<text x="133.5" y="326.906" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">5.63</text>
+<rect x="164.5" y="304.345" width="32" height="233.655" fill="#3365AE"/>
+<text x="180.5" y="296.345" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">6.48</text>
+<rect x="211.5" y="271.793" width="32" height="266.207" fill="#D78A19"/>
+<text x="227.5" y="263.793" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">7.38</text>
+<rect x="258.5" y="259.872" width="32" height="278.128" fill="#AB4937"/>
+<text x="274.5" y="251.872" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">7.71</text>
+<path d="M310,240 L310,538" stroke="#D9E4EB" stroke-width="1" fill="none"/>
+<text x="416" y="572" text-anchor="middle" font-size="18" font-weight="500" fill="#425D70">Contact angle 60°</text>
+<rect x="329.5" y="364.612" width="32" height="173.388" fill="#007E77"/>
+<text x="345.5" y="356.612" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">4.81</text>
+<rect x="376.5" y="326.886" width="32" height="211.114" fill="#3365AE"/>
+<text x="392.5" y="318.886" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">5.85</text>
+<rect x="423.5" y="273.037" width="32" height="264.963" fill="#D78A19"/>
+<text x="439.5" y="265.037" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">7.35</text>
+<rect x="470.5" y="256.844" width="32" height="281.156" fill="#AB4937"/>
+<text x="486.5" y="248.844" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">7.79</text>
+<path d="M522,240 L522,538" stroke="#D9E4EB" stroke-width="1" fill="none"/>
+<text x="628" y="572" text-anchor="middle" font-size="18" font-weight="500" fill="#425D70">Contact angle 90°</text>
+<rect x="541.5" y="397.383" width="32" height="140.617" fill="#007E77"/>
+<text x="557.5" y="389.383" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">3.90</text>
+<rect x="588.5" y="357.918" width="32" height="180.082" fill="#3365AE"/>
+<text x="604.5" y="349.918" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">4.99</text>
+<rect x="635.5" y="288.622" width="32" height="249.378" fill="#D78A19"/>
+<text x="651.5" y="280.622" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">6.91</text>
+<rect x="682.5" y="269.122" width="32" height="268.878" fill="#AB4937"/>
+<text x="698.5" y="261.122" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">7.45</text>
+<text x="787" y="203" text-anchor="start" font-size="25" font-weight="650" fill="#102C46">Peak outward speed of the center of mass (m/s)</text>
+<path d="M839,538 L1475,538" stroke="#102C46" stroke-width="1.5" fill="none"/>
+<text x="827" y="544" text-anchor="end" font-size="17" font-weight="400" fill="#425D70">0.0</text>
+<path d="M839,465.857 L1475,465.857" stroke="#D9E4EB" stroke-width="1" fill="none"/>
+<text x="827" y="471.857" text-anchor="end" font-size="17" font-weight="400" fill="#425D70">0.2</text>
+<path d="M839,393.714 L1475,393.714" stroke="#D9E4EB" stroke-width="1" fill="none"/>
+<text x="827" y="399.714" text-anchor="end" font-size="17" font-weight="400" fill="#425D70">0.4</text>
+<path d="M839,321.571 L1475,321.571" stroke="#D9E4EB" stroke-width="1" fill="none"/>
+<text x="827" y="327.571" text-anchor="end" font-size="17" font-weight="400" fill="#425D70">0.6</text>
+<path d="M839,249.429 L1475,249.429" stroke="#D9E4EB" stroke-width="1" fill="none"/>
+<text x="827" y="255.429" text-anchor="end" font-size="17" font-weight="400" fill="#425D70">0.8</text>
+<text x="945" y="572" text-anchor="middle" font-size="18" font-weight="500" fill="#425D70">Contact angle 36°</text>
+<rect x="858.5" y="530.623" width="32" height="7.37686" fill="#007E77"/>
+<text x="874.5" y="522.623" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">0.020</text>
+<rect x="905.5" y="528.24" width="32" height="9.75985" fill="#3365AE"/>
+<text x="921.5" y="520.24" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">0.027</text>
+<rect x="952.5" y="529.312" width="32" height="8.68801" fill="#D78A19"/>
+<text x="968.5" y="521.312" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">0.024</text>
+<rect x="999.5" y="529.664" width="32" height="8.33567" fill="#AB4937"/>
+<text x="1015.5" y="521.664" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">0.023</text>
+<path d="M1051,240 L1051,538" stroke="#D9E4EB" stroke-width="1" fill="none"/>
+<text x="1157" y="572" text-anchor="middle" font-size="18" font-weight="500" fill="#425D70">Contact angle 60°</text>
+<rect x="1070.5" y="382.552" width="32" height="155.448" fill="#007E77"/>
+<text x="1086.5" y="374.552" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">0.431</text>
+<rect x="1117.5" y="448.903" width="32" height="89.0965" fill="#3365AE"/>
+<text x="1133.5" y="440.903" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">0.247</text>
+<rect x="1164.5" y="448.885" width="32" height="89.1148" fill="#D78A19"/>
+<text x="1180.5" y="440.885" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">0.247</text>
+<rect x="1211.5" y="437.346" width="32" height="100.654" fill="#AB4937"/>
+<text x="1227.5" y="429.346" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">0.279</text>
+<path d="M1263,240 L1263,538" stroke="#D9E4EB" stroke-width="1" fill="none"/>
+<text x="1369" y="572" text-anchor="middle" font-size="18" font-weight="500" fill="#425D70">Contact angle 90°</text>
+<rect x="1282.5" y="287.55" width="32" height="250.45" fill="#007E77"/>
+<text x="1298.5" y="279.55" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">0.694</text>
+<rect x="1329.5" y="278.588" width="32" height="259.412" fill="#3365AE"/>
+<text x="1345.5" y="270.588" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">0.719</text>
+<rect x="1376.5" y="286.553" width="32" height="251.447" fill="#D78A19"/>
+<text x="1392.5" y="278.553" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">0.697</text>
+<rect x="1423.5" y="256.181" width="32" height="281.819" fill="#AB4937"/>
+<text x="1439.5" y="248.181" text-anchor="middle" font-size="16" font-weight="600" fill="#102C46">0.781</text>
+<path d="M45,603 L1475,603" stroke="#D9E4EB" stroke-width="1" fill="none"/>
+<text x="45" y="643" text-anchor="start" font-size="25" font-weight="650" fill="#102C46">How often both shallow angles give a lower result than both steep angles</text>
+<text x="46" y="678" text-anchor="start" font-size="18" font-weight="400" fill="#425D70">15 combinations per footprint   ·   5 fluid settings × 3 equilibrium contact angles   ·   Compare max at 20° and 30° with min at 60° and 90°.</text>
+<rect x="45" y="703" width="1430" height="45" fill="#EFF5F8"/>
+<text x="66" y="732" text-anchor="start" font-size="18" font-weight="600" fill="#425D70">Peak values</text>
+<text x="448" y="732" text-anchor="middle" font-size="18" font-weight="600" fill="#425D70">Area-equivalent diameter</text>
+<text x="739" y="732" text-anchor="middle" font-size="18" font-weight="600" fill="#425D70">Streamwise contact length</text>
+<text x="1030" y="732" text-anchor="middle" font-size="18" font-weight="600" fill="#425D70">Outward speed</text>
+<text x="1321" y="732" text-anchor="middle" font-size="18" font-weight="600" fill="#425D70">Outward kinetic energy</text>
+<text x="66" y="780" text-anchor="start" font-size="20" font-weight="600" fill="#102C46">Circle  ·  3 DOF</text>
+<rect x="344" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="354" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="364" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="374" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="384" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="394" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="404" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="414" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="424" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="434" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="444" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="454" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="464" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="474" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="484" y="767" width="8" height="14" fill="#1B6A75"/>
+<text x="561" y="780" text-anchor="end" font-size="19" font-weight="600" fill="#102C46">15/15</text>
+<rect x="635" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="645" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="655" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="665" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="675" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="685" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="695" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="705" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="715" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="725" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="735" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="745" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="755" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="765" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="775" y="767" width="8" height="14" fill="#1B6A75"/>
+<text x="852" y="780" text-anchor="end" font-size="19" font-weight="600" fill="#102C46">15/15</text>
+<rect x="926" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="936" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="946" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="956" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="966" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="976" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="986" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="996" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1006" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1016" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1026" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1036" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1046" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1056" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1066" y="767" width="8" height="14" fill="#DDE8ED"/>
+<text x="1143" y="780" text-anchor="end" font-size="19" font-weight="600" fill="#102C46">2/15</text>
+<rect x="1217" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="1227" y="767" width="8" height="14" fill="#1B6A75"/>
+<rect x="1237" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1247" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1257" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1267" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1277" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1287" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1297" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1307" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1317" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1327" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1337" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1347" y="767" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1357" y="767" width="8" height="14" fill="#DDE8ED"/>
+<text x="1434" y="780" text-anchor="end" font-size="19" font-weight="600" fill="#102C46">2/15</text>
+<path d="M45,799 L1475,799" stroke="#D9E4EB" stroke-width="1" fill="none"/>
+<text x="66" y="834" text-anchor="start" font-size="20" font-weight="600" fill="#102C46">Ellipse  ·  4 DOF</text>
+<rect x="344" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="354" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="364" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="374" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="384" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="394" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="404" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="414" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="424" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="434" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="444" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="454" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="464" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="474" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="484" y="821" width="8" height="14" fill="#1B6A75"/>
+<text x="561" y="834" text-anchor="end" font-size="19" font-weight="600" fill="#102C46">15/15</text>
+<rect x="635" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="645" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="655" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="665" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="675" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="685" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="695" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="705" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="715" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="725" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="735" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="745" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="755" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="765" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="775" y="821" width="8" height="14" fill="#DDE8ED"/>
+<text x="852" y="834" text-anchor="end" font-size="19" font-weight="600" fill="#102C46">5/15</text>
+<rect x="926" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="936" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="946" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="956" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="966" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="976" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="986" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="996" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1006" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1016" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1026" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1036" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1046" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1056" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1066" y="821" width="8" height="14" fill="#DDE8ED"/>
+<text x="1143" y="834" text-anchor="end" font-size="19" font-weight="600" fill="#102C46">5/15</text>
+<rect x="1217" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="1227" y="821" width="8" height="14" fill="#1B6A75"/>
+<rect x="1237" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1247" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1257" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1267" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1277" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1287" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1297" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1307" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1317" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1327" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1337" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1347" y="821" width="8" height="14" fill="#DDE8ED"/>
+<rect x="1357" y="821" width="8" height="14" fill="#DDE8ED"/>
+<text x="1434" y="834" text-anchor="end" font-size="19" font-weight="600" fill="#102C46">2/15</text>
+<path d="M45,853 L1475,853" stroke="#D9E4EB" stroke-width="1" fill="none"/>
+<text x="45" y="894" text-anchor="start" font-size="19" font-weight="400" fill="#425D70">Runs end at 120 ms or when the contact area returns to its initial value. Late in recoil the ellipse aspect ratio can reach 151.</text>
+<text x="45" y="935" text-anchor="start" font-size="20" font-weight="600" fill="#102C46">The model tracks an attached drop. It does not resolve crown formation, breakup, detached droplets or escaped mass.</text>
+</g></svg>
